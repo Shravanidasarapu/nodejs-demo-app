@@ -26,5 +26,9 @@ jobs:
         run: npm install
 
       - name: Run Application
-        run: node index.js
-        timeout-minutes: 1
+        run: |
+          node index.js &
+          SERVER_PID=$!
+          sleep 5
+          curl -f http://localhost:3000
+          kill $SERVER_PID
